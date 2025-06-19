@@ -1,0 +1,53 @@
+{
+    "institution": {
+        "name": "Fast University Peshawar",
+        "address": "FAST University, Peshawar Campus, Pakistan",
+        "logo_path": "None",
+        "academic_year": "2025-2026"
+    },
+    "academic_time": {
+        "start_hour": 8,
+        "end_hour": 17,
+        "class_duration": 1.0,
+        "break_duration": 0.0,
+        "working_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    "rooms": {
+        "max_room_capacity": 60,
+        "room_types": [
+            "Room-1",
+            "Room-2",
+            "Room-3"
+        ],
+        "default_room_capacity": 30
+    },
+    "scheduling": {
+        "avoid_lunch_hour": "True",
+        "lunch_hour_start": 11,
+        "lunch_hour_end": 12,
+        "consecutive_classes_limit": 3,
+        "preferred_algorithm": "CSP",
+        "allow_weekend_classes": "True"
+    },
+    "departments": [
+        "Computer Science",
+        "Electrical Engineering",
+        "Mechanical Engineering",
+        "Business Administration",
+        "Mathematics"
+    ],
+    "pdf_output": {
+        "include_institution_header": "True",
+        "include_timestamp": "True",
+        "color_scheme": {
+            "header_bg": "#D9E1F2",
+            "alternate_row": "#F0F0F0"
+        }
+    }
+}
