@@ -1,177 +1,98 @@
-# Academic Timetable Scheduler 📚
+# Academic Timetable Scheduler
 
-A comprehensive web-based academic timetable scheduling system built with Python and Streamlit. This application uses advanced algorithms including Constraint Satisfaction Problem (CSP) and Genetic Algorithm to generate optimal class schedules for educational institutions.
+A Streamlit app that builds a class timetable from teachers, courses, students and rooms, using either a priority-based constraint scheduler or a genetic algorithm.
 
-## 🌟 Features
+## Features
 
-### Core Functionality
-- **Intelligent Scheduling**: Two powerful algorithms (CSP & Genetic) for optimal timetable generation
-- **Multi-View Support**: General, Teacher-specific, and Student-specific schedule views
-- **Conflict Resolution**: Automatic detection and resolution of scheduling conflicts
-- **PDF Export**: Generate professional PDF reports for different views
-- **Excel Integration**: Bulk data import/export with Excel templates
+- **Two schedulers**: constraint-based (CSP) and genetic algorithm
+- **Three views**: whole timetable, per teacher, per student (with clash warnings)
+- **PDF export** for each view, with custom colours
+- **Data entry** by form, or bulk import from an Excel template
+- **Institution settings**: hours, class length, breaks, lunch, rooms, departments, PDF output
+- **Sample data** generator (small, large or custom)
 
-### Data Management
-- **Teacher Management**: Add, edit, and manage teacher profiles
-- **Course Management**: Create and assign courses to teachers
-- **Student Management**: Manage student enrollments and course assignments
-- **Room Configuration**: Flexible room setup and capacity management
+## Quick start
 
-### Advanced Features
-- **Institution Settings**: Customizable academic hours, break times, and preferences
-- **Lunch Hour Avoidance**: Configurable lunch break scheduling
-- **Workload Balancing**: Teacher workload distribution and consecutive class limits
-- **Student Conflict Detection**: Prevents scheduling conflicts for enrolled students
-- **Sample Data Generation**: Built-in utilities for testing with realistic data
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Python 3.8 or higher
-- pip package manager
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/academic-timetable-scheduler.git
-   cd academic-timetable-scheduler
-   ```
-
-2. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Run the application**
-   ```bash
-   streamlit run app.py
-   ```
-
-4. **Access the application**
-   Open your browser and navigate to `http://localhost:8501`
-
-## 📋 Usage Guide
-
-### Getting Started
-1. **Configure Institution Settings**: Set up your institution's basic information, academic hours, and preferences
-2. **Add Sample Data**: Use the Utilities section to generate sample data for testing
-3. **Manage Data**: Add teachers, courses, and students through the Data Management section
-4. **Generate Schedule**: Use either CSP or Genetic Algorithm to create your timetable
-5. **Export Results**: Download PDF reports for different stakeholders
-
-### Data Import
-The system supports Excel-based bulk data import:
-- Download the Excel template from the Data Management section
-- Fill in your institution's data (teachers, courses, students, enrollments)
-- Upload the completed file for automatic processing
-
-### Algorithm Selection
-- **CSP (Constraint Satisfaction)**: Fast, rule-based scheduling ideal for smaller datasets
-- **Genetic Algorithm**: Advanced optimization for complex schedules with better conflict resolution
-
-## 🏗️ Architecture
-
-### Core Components
-- **`app.py`**: Main Streamlit application with UI components
-- **`scheduler.py`**: CSP-based scheduling algorithm implementation
-- **`genetic_scheduler.py`**: Genetic algorithm for advanced optimization
-- **`database.py`**: SQLAlchemy models and database management
-- **`models.py`**: Data classes for core entities (Teacher, Course, Student, etc.)
-- **`config.py`**: Configuration management system
-- **`pdf_generator.py`**: PDF report generation utilities
-- **`excel_processor.py`**: Excel import/export functionality
-
-### Database Schema
-- **Teachers**: Store teacher information and course assignments
-- **Courses**: Course details with teacher associations
-- **Students**: Student profiles with course enrollments
-- **Schedules**: Generated timetable entries
-- **Institution Settings**: Configurable system parameters
-
-## 🔧 Configuration
-
-The system uses a flexible configuration system supporting:
-- Institution-specific settings (name, address, academic year)
-- Academic time preferences (start/end hours, class duration, breaks)
-- Room management (types, capacities, availability)
-- Scheduling preferences (lunch hours, consecutive class limits)
-- Algorithm parameters (population size, mutation rates)
-
-## 📊 Algorithms
-
-### Constraint Satisfaction Problem (CSP)
-- Rule-based approach with hard and soft constraints
-- Fast execution suitable for real-time scheduling
-- Prioritizes courses by enrollment and teacher workload
-- Implements backtracking for conflict resolution
-
-### Genetic Algorithm
-- Population-based evolutionary optimization
-- Multiple initialization strategies for diverse solutions
-- Adaptive mutation rates based on solution quality
-- Multi-objective fitness function considering various constraints
-
-## 🛠️ Development
-
-### Project Structure
-```
-academic-timetable-scheduler/
-├── app.py                 # Main application
-├── scheduler.py           # CSP algorithm
-├── genetic_scheduler.py   # Genetic algorithm
-├── database.py           # Database models
-├── models.py             # Data classes
-├── config.py             # Configuration system
-├── pdf_generator.py      # PDF utilities
-├── excel_processor.py    # Excel processing
-├── utils.py              # Helper functions
-├── institution_settings.py # Settings UI
-├── requirements.txt      # Dependencies
-└── README.md            # Documentation
+```bash
+git clone https://github.com/hasnainsaleem18/AI-Academic-Timetable-Scheduler-.git
+cd AI-Academic-Timetable-Scheduler-
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-### Key Dependencies
-- **Streamlit**: Web application framework
-- **SQLAlchemy**: Database ORM
-- **Pandas**: Data manipulation
-- **ReportLab**: PDF generation
-- **OpenPyXL**: Excel processing
-- **NumPy**: Numerical computations
+Then open <http://localhost:8501>. The SQLite database (`timetable.db`) is created locally.
 
-## 🤝 Contributing
+## Using the app
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+| Page | What you can do |
+| --- | --- |
+| Schedule Viewer | Browse general, teacher and student timetables, export PDFs, delete the timetable |
+| Generate Schedule | Pick an algorithm and the number of rooms (1–20) |
+| Data Management | Download the Excel template, import a file, add or delete records, update enrolments |
+| Institution Settings | Configure the institution, then save or reset |
+| Utilities | Generate sample data or delete all data |
 
-## 📝 License
+> Importing an Excel file **replaces** the existing data.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Genetic algorithm controls: population size (10–200, default 50), mutation rate (0–0.5, default 0.1) and student conflict weight (1–10, default 3).
 
-## 🎯 Use Cases
+## How scheduling works
 
-- **Universities**: Complex multi-department scheduling
-- **Colleges**: Department-wise timetable management
-- **Schools**: Class and teacher schedule coordination
-- **Training Centers**: Course and instructor scheduling
-- **Conference Planning**: Session and speaker management
+Each course gets one session in the day's time slots.
 
-## 🔮 Future Enhancements
+### Constraint scheduler (`scheduler.py`)
 
-- Multi-semester planning support
-- Resource booking integration (labs, equipment)
-- Mobile application development
-- Advanced analytics and reporting
-- Integration with Learning Management Systems
-- Real-time schedule updates and notifications
+1. Ranks courses by `enrolment × 3 + teacher's course count × 2`.
+2. Places each one in the earliest valid slot, trying rooms in random order.
+3. Checks room, teacher and student clashes, lunch, working hours and the consecutive-class limit.
+4. Retries unplaced courses in a second, relaxed pass.
 
-## 📞 Support
+It is greedy: it does not backtrack.
 
-For support, feature requests, or bug reports, please open an issue on GitHub or contact the development team.
+### Genetic algorithm (`genetic_scheduler.py`)
 
----
+- **Starting population**: random, time-spread, teacher-grouped and student-aware schedules
+- **Penalties**: 10 for a room, teacher or working-hours violation; a configurable weight for student clashes; smaller ones for lunch, workload and short breaks
+- **Fitness**: `1 / (1 + 0.1 × penalty²)`
+- **Evolution**: elitism, tournament selection, three crossover methods, adaptive mutation
+- **Stopping**: up to 5 restarts of 1,000 generations each, ending early on a near-perfect result
 
-**Built with ❤️ for educational institutions worldwide**
+## Configuration
+
+Settings are read from the database first, then `institution_config.json`, then built-in defaults.
+
+## Project structure
+
+```
+app.py                    Streamlit interface
+scheduler.py              Constraint-based scheduler
+genetic_scheduler.py      Genetic algorithm
+models.py                 Dataclasses
+database.py               SQLAlchemy tables
+config.py                 Settings loading and saving
+institution_settings.py   Settings page
+excel_processor.py        Excel template, import and validation
+pdf_generator.py          ReportLab PDF export
+utils.py                  Time slot generation
+simple_app.py             Streamlit smoke-test page
+institution_config.json   Saved settings
+general_schedule.pdf      Sample export
+generated-icon.png        Icon
+docx/                     Developer documentation
+```
+
+**Stack:** Python, Streamlit, SQLAlchemy, SQLite, pandas, ReportLab, XlsxWriter, openpyxl.
+
+## Documentation
+
+- [Full documentation](docx/Documentation.md)
+- [Constraint scheduler guide](docx/ConstraintSatisfaction_DeveloperGuide.md)
+- [Genetic algorithm guide](docx/GeneticAlgorithm_DeveloperGuide.md)
+- [Tech stack](docx/TECH-STACK.md)
+
+## Known limitations
+
+- The genetic algorithm can return a timetable with **some courses missing** while reporting no conflicts. Check that every course appears, or use the constraint scheduler.
+- The constraint scheduler reports courses it could not place only in the terminal.
+- The timetable covers a single day; the working-days and weekend settings do not affect scheduling.
+- On/off settings loaded from the database may stay on after being unticked.
